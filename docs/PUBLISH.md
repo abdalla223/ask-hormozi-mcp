@@ -1,59 +1,79 @@
-# Publish Ask Hormozi to the public directories
+# Publish Ask Hormozi - step by step
 
-The server is already public on the internet - anyone with the URL can connect.
-"Public listing" means people find it inside the Claude and ChatGPT plugin
-directories. Both need a manual submission by you (the accounts are yours),
-but every asset is ready in this repo.
+The server is already public. These steps list it inside the Claude and
+ChatGPT directories so strangers find it. Both submissions are made by you
+(they sit under your accounts). Every value to paste is below.
 
-## What is already done
+## Values used by both listings
 
-- [x] Live public HTTPS endpoint: `https://ask-hormozi-api.stampedehosting.workers.dev/mcp`
-- [x] No auth required (public read-only data)
-- [x] Every tool has `title` + `readOnlyHint` (Claude requirement)
-- [x] Privacy policy: `/privacy` · Terms: `/terms`
-- [x] Icon: `assets/icon.png`
-- [x] Docs URL: this repo (public)
-- [x] ChatGPT plugin package: `dist/ask-hormozi-plugin.zip` (rebuild: `cd plugin && zip -qr ../dist/ask-hormozi-plugin.zip .`)
+| Field | Value |
+|---|---|
+| Name | `Ask Hormozi` |
+| MCP URL | `https://ask-hormozi-api.stampedehosting.workers.dev/mcp` |
+| Auth | No authentication |
+| Icon / logo | `assets/icon.png` (Alex's photo, 512px) |
+| Docs / website | `https://github.com/abdalla223/ask-hormozi-mcp` |
+| Privacy policy | `https://ask-hormozi-api.stampedehosting.workers.dev/privacy` |
+| Terms | `https://ask-hormozi-api.stampedehosting.workers.dev/terms` |
+| Support email | `abdalllla00@gmail.com` |
+| Category | `Productivity` |
 
-## Claude Connectors Directory (~10 min of clicking)
+**Short description (subtitle):**
+> Business coaching grounded in Alex Hormozi's real videos
 
-1. Go to **claude.ai/directory/manage** (needs a paid Claude plan on your account).
-2. Choose **MCP connector**, start a new submission.
-3. Fill it in:
-   - Name: `Ask Hormozi`
-   - URL: `https://ask-hormozi-api.stampedehosting.workers.dev/mcp`
-   - Auth: none
-   - Icon: `assets/icon.png`
-   - Docs URL: `https://github.com/abdalla223/ask-hormozi-mcp`
-   - Privacy URL: `https://ask-hormozi-api.stampedehosting.workers.dev/privacy`
-   - Support: your email
-4. Test & launch step: add it as a custom connector in Claude first, call each
-   tool from a chat, tick the confirmation box.
+**Long description (details page):**
+> Ask any business question - offers, pricing, closing, lead gen, retention,
+> ads, scaling - and get an answer in Alex Hormozi's blunt operator voice.
+> Every answer is grounded in 9,271 timestamped passages from 2,039 real
+> videos and the $100M playbooks, with clickable YouTube citations.
+> Unofficial; not affiliated with Alex Hormozi or Acquisition.com.
+
+**Test prompts (if the form asks for examples):**
+1. How do I make my offer impossible to refuse?
+2. My churn is 8%. What do I fix first?
+3. Help me raise prices without losing customers.
+
+## Claude Connectors Directory
+
+Needs: any paid Claude plan on your account. ~10 minutes.
+
+1. Go to `claude.ai/directory/manage` and start a new submission.
+   Choose **MCP connector**.
+2. Fill the fields from the table above.
+3. Upload `assets/icon.png` for the icon.
+4. When it asks you to confirm it works: in Claude, go to
+   Settings > Connectors > Add custom connector, paste the MCP URL, then
+   in a chat say "search your Hormozi transcripts for pricing advice".
+   Tick the confirmation box.
 5. Submit. Anthropic reviews before it lists.
 
-## ChatGPT plugin directory (~15 min)
+## ChatGPT plugin directory
 
-1. Verify your developer identity at **platform.openai.com** → organization
-   settings (individual or business verification). The name you verify is
-   the name shown in the directory.
-2. Open **ChatGPT → Plugins → Upload new or existing plugin** (the plugin
-   submission portal), pick your verified identity.
-3. Upload **`dist/ask-hormozi-plugin.zip`**.
-4. Fix anything the automated scan flags, then **Submit for review**.
-   The form may ask for test prompts - use the three in `plugin.json`
-   (`defaultPrompt`) and paste what the server returns.
-5. After approval you choose when to publish.
+Needs: verified identity at platform.openai.com (free to verify), and a
+Pro+ account to test the plugin yourself. ~15 minutes.
 
-Notes:
-- `plugin/mcp.json` already declares the remote URL + `auth: none`.
-- Packages with `apps`/`.app.json` or hooks can't be submitted - ours has neither.
-- Once published, MCP server updates flow automatically; metadata/skill
-  changes need a new ZIP.
-- Screenshots are optional. Easiest way to get real ones: connect the plugin,
-  ask it a question in ChatGPT, screenshot the cited-video answer, re-zip.
+1. Platform dashboard (`platform.openai.com`) > organization settings >
+   complete **individual or business verification**. The name you verify is
+   the publisher name shown in the directory.
+2. Open the plugin submission portal (ChatGPT > Plugins > **Upload new or
+   existing plugin**).
+3. Pick your verified developer identity.
+4. Upload `dist/ask-hormozi-plugin.zip` from this repo
+   (also attached to the `v1.0.0` GitHub release).
+   The ZIP already contains: `plugin.json` (name, descriptions, icon,
+   test prompts), `mcp.json` (server URL + no-auth), the coach skill, and
+   the Alex photo icon.
+5. Fix anything the automated scan flags.
+6. Fill remaining form fields from the table above, then
+   **Submit for review**. You choose when to publish after approval.
 
-## Keeping it "unofficial"
+After publication, MCP server changes flow automatically. Changes to the
+metadata or skill need a new ZIP (`cd plugin && zip -qr ../dist/ask-hormozi-plugin.zip .`).
 
-Both listings say unofficial + not affiliated, on purpose. Do not name the
-plugin "Alex Hormozi" alone or imply endorsement - that is the fastest way to
-get a listing pulled.
+## One honest caution
+
+The icon is Alex's real photo. Some directories reject listings that look
+official or endorsed. The `unofficial` labeling everywhere is what keeps it
+safe. If a reviewer rejects it on likeness grounds, swap the icon back to
+the generated "H" mark (in git history: `git show HEAD~3:assets/icon.png`)
+and resubmit.
