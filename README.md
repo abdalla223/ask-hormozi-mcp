@@ -37,8 +37,11 @@ with permission (see the source corpus's NOTICE).
 ## Connect it
 
 See [docs/CONNECT.md](docs/CONNECT.md) — paste-ready steps for Claude
-(custom connector) and ChatGPT (plugin via custom MCP server), plus the
-directory/listing submission checklist.
+(custom connector) and ChatGPT (plugin via custom MCP server).
+
+To list it publicly in the Claude and ChatGPT directories, see
+[docs/PUBLISH.md](docs/PUBLISH.md). The submission package for ChatGPT is
+`dist/ask-hormozi-plugin.zip` (source in `plugin/`).
 
 ## Develop
 

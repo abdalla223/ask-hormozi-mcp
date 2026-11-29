@@ -1,0 +1,38 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ask-hormozi",
+  "version": "1.0.0",
+  "description": "Unofficial Alex Hormozi business advisor. Answers grounded in 9,271 timestamped passages from 2,039 videos plus the $100M playbooks, with cited YouTube links.",
+  "author": {
+    "name": "Abdullah Ibrahim",
+    "url": "https://github.com/abdalla223"
+  },
+  "homepage": "https://github.com/abdalla223/ask-hormozi-mcp",
+  "repository": "https://github.com/abdalla223/ask-hormozi-mcp",
+  "license": "MIT",
+  "keywords": ["business", "coaching", "sales", "marketing", "pricing", "offers", "hormozi"],
+  "mcpServers": "./mcp.json",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ask Hormozi",
+        "shortDescription": "Business coaching grounded in Alex Hormozi's real videos",
+        "longDescription": "Ask any business question - offers, pricing, closing, lead gen, retention, ads, scaling - and get an answer in Alex Hormozi's blunt operator voice. Every answer is grounded in 9,271 timestamped passages from 2,039 real videos and the $100M playbooks, with clickable YouTube citations. Unofficial; not affiliated with Alex Hormozi or Acquisition.com.",
+        "developerName": "Abdullah Ibrahim",
+        "category": "Productivity",
+        "capabilities": ["Read", "Fetch"],
+        "websiteURL": "https://ask-hormozi-api.stampedehosting.workers.dev",
+        "privacyPolicyURL": "https://ask-hormozi-api.stampedehosting.workers.dev/privacy",
+        "termsOfServiceURL": "https://ask-hormozi-api.stampedehosting.workers.dev/terms",
+        "defaultPrompt": [
+          "How do I make my offer impossible to refuse?",
+          "My churn is 8%. What do I fix first?",
+          "Help me raise prices without losing customers."
+        ],
+        "brandColor": "#D62828",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      }
+    }
+  }
+}

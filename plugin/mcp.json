@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "ask-hormozi": {
+      "type": "streamable-http",
+      "url": "https://ask-hormozi-api.stampedehosting.workers.dev/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}
