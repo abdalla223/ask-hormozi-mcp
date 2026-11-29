@@ -1,0 +1,15 @@
+{
+  "name": "ask-hormozi-mcp",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "MCP server + REST API that lets Claude and ChatGPT talk to Alex Hormozi, grounded in 2,039 cited MoreMozi video transcripts and the $100M playbooks.",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "seed": "python3 scripts/build_seed.py && bash scripts/load_d1.sh"
+  },
+  "devDependencies": {
+    "wrangler": "^4.50.0"
+  }
+}

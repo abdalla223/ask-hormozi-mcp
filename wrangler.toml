@@ -1,0 +1,12 @@
+name = "ask-hormozi-api"
+main = "src/index.js"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "ask-hormozi-corpus"
+database_id = "9eaf148a-a72e-45d9-8294-126b5e2a22c6"
+
+[vars]
+SERVER_VERSION = "1.0.0"
